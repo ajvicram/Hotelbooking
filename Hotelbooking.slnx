@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/FrontEnd/" />
+  <Folder Name="/Gateway/" />
+  <Folder Name="/Intergration/" />
+  <Folder Name="/Services/">
+    <Project Path="HotelBooking.Services.CouponAPI/HotelBooking.Services.CouponAPI.csproj" />
+  </Folder>
+</Solution>
