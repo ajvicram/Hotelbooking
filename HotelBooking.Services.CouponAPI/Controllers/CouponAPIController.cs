@@ -3,10 +3,11 @@ using HotelBooking.Services.CouponAPI.DATA;
 using HotelBooking.Services.CouponAPI.Model;
 using HotelBooking.Services.CouponAPI.Model.DTO;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics.CodeAnalysis;
 
 namespace HotelBooking.Services.CouponAPI.Controllers
 {
-    [Route("[controller]")]
+    [Route("api/coupon")]
     [ApiController]
     public class CouponAPIController : Controller
     {
@@ -38,7 +39,7 @@ namespace HotelBooking.Services.CouponAPI.Controllers
             return _response;
         }
         [HttpGet]
-        [Route("/{id:int}")]
+        [Route("{id:int}")]
         public ResponseDTO GetById(int id)
         {
             Coupon coupons = null;
@@ -82,11 +83,11 @@ namespace HotelBooking.Services.CouponAPI.Controllers
         {
             try
             {
-                Coupon coupons = dbContext.Coupons.First(c => c.CouponCode == coupondto.CouponCode);
-
-                dbContext.Coupons.Update(coupons);
+                //Coupon coupons = dbContext.Coupons.First(c => c.Id == coupondto.Id);
+                Coupon coupon = _profile.Map<Coupon>(coupondto);    
+                dbContext.Coupons.Update(coupon);
                 dbContext.SaveChanges();
-                _response.result = coupons;
+                _response.result = coupon;
                 
             }
             catch(Exception ex)
@@ -97,12 +98,15 @@ namespace HotelBooking.Services.CouponAPI.Controllers
             return _response;
         }
         [HttpDelete]
-        [Route("/{id:int}")]
+        [Route("{id:int}")]
         public ResponseDTO DeleteCopuonById(int id) 
         {   
             try
             {
-                
+                Coupon coupon = dbContext.Coupons.First(c => c.Id == id);
+                dbContext.Coupons.Remove(coupon);
+                dbContext.SaveChanges();
+                _response.result = coupon;
             }
             catch(Exception ex)
             {

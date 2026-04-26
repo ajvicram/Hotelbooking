@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/FrontEnd/" />
+  <Folder Name="/FrontEnd/">
+    <Project Path="Mango.web/Mango.Web.csproj" Id="f068bc29-939a-4920-8fee-7624a4b2159d" />
+  </Folder>
   <Folder Name="/Gateway/" />
   <Folder Name="/Intergration/" />
   <Folder Name="/Services/">
