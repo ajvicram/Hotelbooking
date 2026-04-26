@@ -64,7 +64,13 @@ namespace Mango.Web.Controllers
 
             if (response != null && response.isSuccess)
             {
+                TempData["success"] = "Coupon Deleted Successfully";
                 return RedirectToAction(nameof(CouponIndex));
+                
+            }
+            else
+            {
+                TempData["error"] = "Coupon has not been deleted";
             }
             return NotFound();
         }
